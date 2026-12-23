@@ -17,14 +17,26 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - run: npm install
-      - run: npm run build
+      - name: Install dependencies
+        run: npm install
+      - name: Build web app
+        run: npm run build
       - name: Create Android project
         run: if [ ! -d android ]; then npx cap add android; fi
-      - run: npx cap sync android
-      - uses: android-actions/setup-android@v3
+      - name: Sync Capacitor
+        run: npx cap sync android
+      - name: Install Android SDK packages
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
+          ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
       - name: Build debug APK
         working-directory: android
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
+          ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
         run: chmod +x gradlew && ./gradlew assembleDebug
       - name: Prepare APK
         run: mkdir -p output && cp android/app/build/outputs/apk/debug/app-debug.apk output/Dnevnik.apk
