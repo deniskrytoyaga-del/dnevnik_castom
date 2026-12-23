@@ -41,3 +41,6 @@ button{color:inherit}
 .day-indicator{position:absolute;inset:0;z-index:1;display:block;border-radius:999px;background:#fff;box-shadow:inset 0 1px 1px rgba(255,255,255,.9),0 2px 12px rgba(255,255,255,.12)}
 .dock-indicator{transition:left .38s cubic-bezier(.22,1,.36,1)!important}
 .dock-indicator.dragging{transition:none!important}
+
+/* Weekday dock drag interaction */
+.day-dock{touch-action:none!important;user-select:none;-webkit-user-select:none;cursor:grab}.day-dock:active{cursor:grabbing}
