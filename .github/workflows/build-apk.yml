@@ -25,6 +25,41 @@ jobs:
         run: if [ ! -d android ]; then npx cap add android; fi
       - name: Sync Capacitor
         run: npx cap sync android
+      - name: Force native splash to pure AMOLED black
+        run: |
+          mkdir -p android/app/src/main/res/drawable
+          cat > android/app/src/main/res/drawable/launch_splash.xml <<'EOF'
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+            <solid android:color="#000000" />
+          </shape>
+          EOF
+          python3 - <<'PY'
+          import glob, xml.etree.ElementTree as ET
+          ns = '{http://schemas.android.com/apk/res/android}'
+          for path in glob.glob('android/app/src/main/res/values*/styles.xml'):
+              tree = ET.parse(path)
+              root = tree.getroot()
+              changed = False
+              for style in root.findall('style'):
+                  name = style.get('name', '')
+                  if 'Launch' not in name and 'Splash' not in name:
+                      continue
+                  values = {
+                      'windowSplashScreenBackground': '#000000',
+                      'windowSplashScreenAnimatedIcon': '@drawable/launch_splash',
+                      'windowSplashScreenIconBackgroundColor': '#000000',
+                      'android:windowBackground': '#000000',
+                  }
+                  for key, value in values.items():
+                      attr = ns + key.removeprefix('android:') if key.startswith('android:') else key
+                      item = next((x for x in style.findall('item') if x.get('name') == key), None)
+                      if item is None:
+                          item = ET.SubElement(style, 'item', {'name': key})
+                      item.text = value
+                  changed = True
+              if changed:
+                  tree.write(path, encoding='utf-8', xml_declaration=True)
+          PY
       - name: Install Android SDK packages
         env:
           ANDROID_HOME: /usr/local/lib/android/sdk
