@@ -10,8 +10,8 @@
   "dependencies": {
     "@capacitor/android": "^7.4.3",
     "@capacitor/core": "^7.4.3",
-    "@capacitor/haptics": "^7.4.3",
-    "@capacitor/status-bar": "^7.4.3",
+    "@capacitor/haptics": "^7.0.2",
+    "@capacitor/status-bar": "^7.0.2",
     "framer-motion": "^12.23.12",
     "lucide-react": "^0.468.0",
     "react": "^19.1.1",
