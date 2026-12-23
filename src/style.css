@@ -32,3 +32,12 @@ button{color:inherit}
 .ios-date{font-size:clamp(16px,4.2vw,24px)!important;font-weight:700!important;color:#bdbdbd!important;letter-spacing:-.3px!important;margin-bottom:8px}
 .ios-time{font-size:clamp(112px,34vw,224px)!important;font-weight:500!important;letter-spacing:-.095em!important;line-height:.98!important;padding-right:.09em!important;color:#555!important;background:linear-gradient(180deg,#8a8a8a 0%,#555 38%,#333 72%,#777 100%);-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;text-shadow:0 1px 0 rgba(255,255,255,.16),0 4px 0 rgba(0,0,0,.8),0 9px 18px rgba(255,255,255,.08)!important;filter:drop-shadow(0 3px 1px rgba(255,255,255,.1))}
 @media(max-height:760px){.ios-clock{margin-top:54px!important}}
+
+/* Weekday selector uses the same floating capsule language as the main dock */
+.day-dock{height:62px;padding:6px!important;border-radius:999px!important;align-items:stretch;gap:2px;overflow:hidden}
+.day-dock button{position:relative;z-index:0;display:flex;align-items:center;justify-content:center;flex:1;min-width:0;padding:0;border:0;background:transparent!important;color:#888!important;border-radius:999px!important;font-size:11px;font-weight:650;isolation:isolate}
+.day-dock button.chosen{color:#000!important;background:transparent!important}
+.day-dock button span{position:relative;z-index:2}
+.day-indicator{position:absolute;inset:0;z-index:1;display:block;border-radius:999px;background:#fff;box-shadow:inset 0 1px 1px rgba(255,255,255,.9),0 2px 12px rgba(255,255,255,.12)}
+.dock-indicator{transition:left .38s cubic-bezier(.22,1,.36,1)!important}
+.dock-indicator.dragging{transition:none!important}
