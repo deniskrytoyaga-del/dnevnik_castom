@@ -1,0 +1,1 @@
+import type{CapacitorConfig}from'@capacitor/cli';const config:CapacitorConfig={appId:'ru.dnevnik.app',appName:'ДНЕВНИК',webDir:'dist',plugins:{StatusBar:{backgroundColor:'#000000',style:'DARK',overlaysWebView:false}}};export default config;
